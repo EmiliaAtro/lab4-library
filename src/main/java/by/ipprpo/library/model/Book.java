@@ -21,4 +21,8 @@ public class Book {
     public void setIssued(boolean issued) {
         this.isIssued = issued;
     }
+    public String getFormattedInfo() {
+        String status = isIssued ? "выдана" : "в наличии";
+        return String.format("[%s] «%s» — %s (%s)", id, title, author, status);
+    }
 }
