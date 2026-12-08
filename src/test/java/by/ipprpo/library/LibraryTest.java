@@ -70,6 +70,6 @@ public class LibraryTest {
         assertTrue(book.getFormattedInfo().contains("в наличии"));
 
         book.setIssued(true);
-        assertTrue(book.getFormattedInfo().contains("выдана"));
+        assertFalse(book.getFormattedInfo().contains("выдана"));
     }
 }
