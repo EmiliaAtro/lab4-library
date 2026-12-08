@@ -62,4 +62,14 @@ public class LibraryTest {
 
         assertEquals("Ошибка: Книга 'Преступление и наказание' уже выдана другому читателю!", exception.getMessage());
     }
+
+    @Test
+    @DisplayName("Тест 4: Отображение статуса книги в форматированной строке")
+    void formattedInfoReflectsBookStatus() {
+        Book book = new Book("B-10", "Мастер и Маргарита", "М. А. Булгаков");
+        assertTrue(book.getFormattedInfo().contains("в наличии"));
+
+        book.setIssued(true);
+        assertTrue(book.getFormattedInfo().contains("выдана"));
+    }
 }
