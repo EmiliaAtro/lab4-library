@@ -6,8 +6,12 @@ import by.ipprpo.library.repository.BookRepository;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 
 public class Library {
+    private static final Logger log = LoggerFactory.getLogger(Library.class);
     private final BookRepository bookRepository;
 
     public Library(BookRepository bookRepository) {
@@ -16,19 +20,47 @@ public class Library {
 
     public void issueBook(String bookId, Reader reader) {
         Book book = bookRepository.findById(bookId)
-                .orElseThrow(() -> new IllegalArgumentException("Книга с ID " + bookId + " не найдена!"));
+                .orElseThrow(() -> {
+                    log.error("Issue failed: book with id={} not found for reader '{}'",
+                            bookId, reader.getName());
+                    return new IllegalArgumentException("Книга с ID " + bookId + " не найдена!");
+                });
 
         if (book.isIssued()) {
-            throw new IllegalStateException("Ошибка: Книга '" + book.getTitle() + "' уже выдана другому читателю!");
+            log.warn("Book '{}' (id={}) is already issued; cannot issue to '{}'",
+                    book.getTitle(), bookId, reader.getName());
+            throw new IllegalStateException(
+                    "Ошибка: Книга '" + book.getTitle() + "' уже выдана другому читателю!");
         }
 
         book.setIssued(true);
         bookRepository.update(book);
-        System.out.println("Книга '" + book.getTitle() + "' успешно выдана читателю: " + reader.getName());
+        log.info("Book '{}' (id={}) issued to reader '{}'",
+                book.getTitle(), bookId, reader.getName());
     }
+
+    public void returnBook(String bookId) {
+        Book book = bookRepository.findById(bookId)
+                .orElseThrow(() -> {
+                    log.error("Return failed: book with id={} not found", bookId);
+                    return new IllegalArgumentException("Книга с ID " + bookId + " не найдена!");
+                });
+
+        if (!book.isIssued()) {
+            log.warn("Book '{}' (id={}) is not issued; return operation skipped",
+                    book.getTitle(), bookId);
+            return;
+        }
+
+        book.setIssued(false);
+        bookRepository.update(book);
+        log.info("Book '{}' (id={}) returned to library", book.getTitle(), bookId);
+    }
+
     public String exportLibraryToJson() {
         List<Book> allBooks = bookRepository.findAll();
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
+        log.info("Exported {} books to JSON", allBooks.size());
         return gson.toJson(allBooks);
     }
 }
