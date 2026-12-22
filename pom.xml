@@ -15,14 +15,13 @@
     </properties>
 
     <dependencies>
-        <!-- библиотека Gson для работы с JSON -->
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
             <version>2.10.1</version>
         </dependency>
 
-        <!-- Логирование: SLF4J (фасад) и Logback (реализация) -->
+        <!-- Логирование -->
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
@@ -34,7 +33,6 @@
             <version>1.5.6</version>
         </dependency>
 
-        <!-- Зависимость для тестирования (JUnit 5) -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
