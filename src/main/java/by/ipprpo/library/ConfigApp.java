@@ -31,7 +31,7 @@ public final class ConfigApp {
         String key = System.getenv("RENEWAL_TEST_KEY");
         ConfiguredLibrary library = new ConfiguredLibrary(repository, config, key);
         Reader reader = new Reader("R1", "Эмилия");
-        LocalDate today = LocalDate.of(2026, 1, 1);
+        LocalDate today = LocalDate.now();
         for (int i = 1; i <= config.maxBooksPerReader(); i++) {
             LocalDate due = library.issueBook("B" + i, reader, today);
             System.out.println("Выдана B" + i + "; вернуть до " + due);
