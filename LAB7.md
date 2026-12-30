@@ -21,10 +21,12 @@ shasum -a 256 target/lab1_library-1.0-SNAPSHOT.jar
 Запустите один и тот же JAR с двумя внешними конфигурациями:
 
 ```sh
-APP_CONFIG=config/dev.properties java -cp target/lab1_library-1.0-SNAPSHOT.jar by.ipprpo.library.ConfigApp --demo
-APP_CONFIG=config/test.properties java -cp target/lab1_library-1.0-SNAPSHOT.jar by.ipprpo.library.ConfigApp --demo
+./lab7.sh dev
+./lab7.sh test
 shasum -a 256 target/lab1_library-1.0-SNAPSHOT.jar
 ```
+
+Если JAR ещё отсутствует, первый запуск скрипта соберёт его автоматически.
 
 В первом случае выданы три книги со сроком 7 дней, в другом — одна со сроком 30 дней. Следующая выдача отклоняется. Хеш JAR не меняется.
 
